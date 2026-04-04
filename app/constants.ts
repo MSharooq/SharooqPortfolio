@@ -9,8 +9,6 @@ export const DATA = {
   linkedinLink: "https://linkedin.com/in/mohammed-sharooq",
   role: "Software Developer",
   company: "Tata Consultancy Services",
-  cgpa: "9.39",
-  experienceYears: "2+",
   hackathonWins: "4×",
   description: "2+ years shipping compliance platforms at TCS. Side-projects in agentic AI, puzzle games, and distributed systems. Bangalore-based, always building.",
 };

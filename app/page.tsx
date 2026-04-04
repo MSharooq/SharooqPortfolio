@@ -73,16 +73,8 @@ export default function Home() {
             </div>
             <div className="hero-nums">
               <div>
-                <div className="hnum-val">{DATA.experienceYears}</div>
-                <div className="hnum-label">Years Exp</div>
-              </div>
-              <div>
                 <div className="hnum-val">{DATA.hackathonWins}</div>
                 <div className="hnum-label">Hackathon Wins</div>
-              </div>
-              <div>
-                <div className="hnum-val">{DATA.cgpa}</div>
-                <div className="hnum-label">CGPA</div>
               </div>
             </div>
           </div>
@@ -108,7 +100,7 @@ export default function Home() {
               puzzle game with a Bayesian world ranking system, in active development.
             </p>
             <p>
-              Graduated from <strong>CUSAT</strong> with a {DATA.cgpa} CGPA. Won Makeathon 5.0 with Sechire, an AI hiring assistant.
+              Graduated from <strong>CUSAT</strong>. Won Makeathon 5.0 with Sechire, an AI hiring assistant.
               Won the Pine Labs Playground Hackathon with an agentic payments workflow.
             </p>
           </div>
@@ -123,7 +115,7 @@ export default function Home() {
             </div>
             <div className="arow">
               <span className="ak">Education</span>
-              <span className="av">B.Tech CS, CUSAT — {DATA.cgpa}</span>
+              <span className="av">B.Tech CS, CUSAT</span>
             </div>
             <div className="arow">
               <span className="ak">Focus</span>
