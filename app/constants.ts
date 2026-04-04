@@ -1,0 +1,16 @@
+export const DATA = {
+  name: "Mohammed Sharooq N",
+  shortName: "Sharooq",
+  email: "hello@msharooq.dev",
+  location: "Bangalore, India",
+  github: "MSharooq",
+  githubLink: "https://github.com/MSharooq",
+  linkedin: "mohammed-sharooq",
+  linkedinLink: "https://linkedin.com/in/mohammed-sharooq",
+  role: "Software Developer",
+  company: "Tata Consultancy Services",
+  cgpa: "9.39",
+  experienceYears: "2+",
+  hackathonWins: "2×",
+  description: "2+ years shipping compliance platforms at TCS. Side-projects in agentic AI, puzzle games, and distributed systems. Bangalore-based, always building.",
+};
