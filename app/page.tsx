@@ -104,18 +104,22 @@ export default function Home() {
         <div className="about-grid">
           <div className="about-left rv">
             <p>
-              Software developer at <strong>{DATA.company}</strong>, currently leading the &quot;New Horizon&quot;
-              migration of Quartz — a banking fraud and compliance platform — to Spring Boot 3.x, Java 17, and Hibernate 6.
-              The scope covers 300+ DAO files, Oracle-to-PostgreSQL rewrites, and CI/CD for 15 enterprise clients.
+              I am a software developer based in Bangalore. I work at <strong>{DATA.company}</strong> on backend systems, Java, Spring Boot, the kind of work that is not very visible but keeps large things running.
             </p>
             <p>
-              Outside of {DATA.company}, I build things that interest me. <strong>OpenClaw</strong> is my locally-run agentic AI
-              framework, testing LLM providers from Groq to NVIDIA NIM. <strong>Patches+</strong> is a web-based daily
-              puzzle game with a Bayesian world ranking system, in active development.
+              I got into building during my final year at <strong>CUSAT</strong>. Me and my friends were applying to hundreds of companies and we kept thinking about how unfair the process was on both sides. Companies getting thousands of applications they cannot possibly read properly, good candidates getting ignored. So we built <strong>Sechire</strong>, an AI agent that automated the <strong>entire hiring pipeline</strong> and gave everyone a fair shot. This was <strong>2023</strong>, before AI hiring became something people talked about.
             </p>
             <p>
-              Graduated from <strong>CUSAT</strong>. Won Makeathon 5.0 with Sechire, an AI hiring assistant.
-              Won the Pine Labs Playground Hackathon with an agentic payments workflow.
+              At the <strong>Pine Labs hackathon</strong> we noticed that a huge chunk of customers were dropping off at checkout and nobody was doing anything about it. So we built a <strong>voice agent</strong> that inspects the payment gateway, figures out why the person left, whether it was a price shock, a failed OTP, a gateway error, and then <strong>calls the customer</strong>, understands what went wrong, and fixes it on the spot. If the price was too high it finds the best available coupon and <strong>sends a payment link directly</strong>. Purchase saved. We won.
+            </p>
+            <p>
+              <strong>PatchExtreme</strong> came from a much simpler place. I liked playing LinkedIn Patches but felt like they left a lot on the table. So I combined the spatial thinking of <strong>Tetris</strong> with the logic of <strong>Sudoku</strong> and built something harder. It has <strong>100+ users</strong> now who come back every day which still surprises me.
+            </p>
+            <p>
+              Outside of work I do <strong>3D printing</strong>. I like the moment something goes from a file on a screen to a physical object you can hold. Building software feels the same way to me.
+            </p>
+            <p>
+              I am still early and there is a lot I want to build.
             </p>
           </div>
           <div className="about-right rv">
