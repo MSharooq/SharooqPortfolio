@@ -226,19 +226,23 @@ export default function Home() {
                       <div className="b-url">{p.url}</div>
                     </div>
                     <div className={`browser-screen ${p.screenClass}`}>
-                      <div className="scr-inner">
-                        <div className="scr-line hi"></div>
-                        <div className="scr-lines">
-                          <div className="scr-line med"></div>
-                          <div className="scr-line short"></div>
-                          <div className="scr-line"></div>
+                      {p.image ? (
+                        <img src={p.image} alt={p.title} className="scr-img" />
+                      ) : (
+                        <div className="scr-inner">
+                          <div className="scr-line hi"></div>
+                          <div className="scr-lines">
+                            <div className="scr-line med"></div>
+                            <div className="scr-line short"></div>
+                            <div className="scr-line"></div>
+                          </div>
+                          <div className="scr-blocks">
+                            <div className={`scr-block ${p.color === 'o' ? 'hl' : p.color === 'g' ? 'gl' : ''}`}></div>
+                            <div className="scr-block"></div>
+                            <div className="scr-block"></div>
+                          </div>
                         </div>
-                        <div className="scr-blocks">
-                          <div className={`scr-block ${p.color === 'o' ? 'hl' : p.color === 'g' ? 'gl' : ''}`}></div>
-                          <div className="scr-block"></div>
-                          <div className="scr-block"></div>
-                        </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                   <div className="folder-footer">
