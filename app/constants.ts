@@ -14,16 +14,47 @@ export const DATA = {
   cgpa: "9.39",
   experienceYears: "2+",
   hackathonWins: "4×",
-  description: "2+ years shipping compliance platforms at TCS. Side-projects in agentic AI, puzzle games, and distributed systems. Bangalore-based, always building.",
+  description: "Bangalore-based software developer. I build things that solve real problems, when work ends, the building does not.",
 };
 
 export const PROJECTS = [
   {
     id: "01",
-    title: "Sechire — AI Hiring Assistant",
+    title: "AI Payment Workflow",
+    tab: "AI Payments",
+    color: "g",
+    desc: "Built a voice agent that detects why a customer dropped off at checkout, calls them, and resolves it on the spot. Sends a coupon and a payment link directly.",
+    url: "pinelabs-demo.app",
+    screenClass: "scr-pine",
+    award: "🏆 Pine Labs Hackathon Winner",
+    image: "/projects/pine.png",
+    links: {
+      github: "https://github.com/krishnadev-ss/pine-ai",
+      linkedin: "https://www.linkedin.com/posts/mohammed-sharooq_had-an-amazing-time-building-at-this-6-hours-ugcPost-7441153182279536640-d7mM",
+      site: "https://github.com/krishnadev-ss/pine-ai"
+    }
+  },
+  {
+    id: "02",
+    title: "PatchExtreme",
+    tab: "PatchExtreme",
+    color: "o",
+    desc: "LinkedIn Patches felt too simple so I built something harder. Tetris meets Sudoku. 100+ users coming back daily.",
+    url: "patchextreme.pages.dev",
+    screenClass: "scr-patches",
+    image: "/projects/patches.png",
+    links: {
+      github: "https://github.com/MSharooq/path-extreme",
+      linkedin: "https://linkedin.com/in/mohammed-sharooq",
+      site: "https://patchextreme.pages.dev"
+    }
+  },
+  {
+    id: "03",
+    title: "Sechire",
     tab: "Sechire",
     color: "o",
-    desc: "AI-powered hiring assistant with intelligent resume parsing, candidate scoring, and recruiter workflow automation.",
+    desc: "Built in 2023 before AI hiring was a thing. An AI agent that handled the entire hiring pipeline, resume screening, scheduling, and conducting interviews.",
     url: "sechire.app",
     screenClass: "scr-sechire",
     award: "🏆 Makeathon 5.0 Winner",
@@ -35,34 +66,19 @@ export const PROJECTS = [
     }
   },
   {
-    id: "02",
-    title: "AI Payment Workflow",
-    tab: "AI Payments",
-    color: "g",
-    desc: "Multi-agent agentic AI system for autonomous payment routing, fraud detection, and approval flows.",
-    url: "pinelabs-demo.app",
-    screenClass: "scr-pine",
-    award: "🏆 Pine Labs Winner",
-    image: "/projects/pine.png",
+    id: "04",
+    title: "Crypto-Pi",
+    tab: "Crypto-Pi",
+    color: "k",
+    desc: "Crypto to UPI bridge built on Cardano smart contracts. The merchant needs no crypto wallet, the buyer needs no UPI account. It just works on both ends.",
+    url: "crypto-pi.app",
+    screenClass: "scr-crypto",
+    award: "🏆 Cardano Global Hackathon Top 100",
+    image: "/projects/cryptopi.png",
     links: {
-      github: "https://github.com/krishnadev-ss/pine-ai",
-      linkedin: "https://www.linkedin.com/posts/mohammed-sharooq_had-an-amazing-time-building-at-this-6-hours-ugcPost-7441153182279536640-d7mM",
-      site: "https://github.com/krishnadev-ss/pine-ai"
-    }
-  },
-  {
-    id: "03",
-    title: "PatcheExtreme — Daily Puzzle Game",
-    tab: "PatcheExtreme",
-    color: "o",
-    desc: "Web-based daily puzzle game with Bayesian world ranking, Google OAuth, and a React/Supabase stack on Cloudflare.",
-    url: "patchesplus.app",
-    screenClass: "scr-patches",
-    image: "/projects/patches.png",
-    links: {
-      github: "https://github.com/MSharooq/path-extreme",
-      linkedin: "https://linkedin.com/in/mohammed-sharooq",
-      site: "https://patchextreme.pages.dev"
+      github: "https://github.com/MakeAMillion-Cardano/crypto-pi",
+      linkedin: "https://www.linkedin.com/posts/mohammed-sharooq_cardano-aiken-smartcontracts-activity-7402378134009880577-G7pP",
+      site: "https://crypto-pi-black.vercel.app/"
     }
   }
 ];

@@ -104,22 +104,19 @@ export default function Home() {
         <div className="about-grid">
           <div className="about-left rv">
             <p>
-              I am a software developer based in Bangalore. I work at <strong>{DATA.company}</strong> on backend systems, Java, Spring Boot, the kind of work that is not very visible but keeps large things running.
+              I am a software developer based in Bangalore. I work at <strong>{DATA.company}</strong> on backend systems — Java, Spring Boot — the kind of work that keeps large things running behind the scenes.
             </p>
             <p>
-              I got into building during my final year at <strong>CUSAT</strong>. Me and my friends were applying to hundreds of companies and we kept thinking about how unfair the process was on both sides. Companies getting thousands of applications they cannot possibly read properly, good candidates getting ignored. So we built <strong>Sechire</strong>, an AI agent that automated the <strong>entire hiring pipeline</strong> and gave everyone a fair shot. This was <strong>2023</strong>, before AI hiring became something people talked about.
+              I got into building in my final year at <strong>CUSAT</strong>. We were applying to hundreds of companies and realized there was no fair way for anyone to get through thousands of applications. So we built <strong>Sechire</strong>, an AI agent that automated the entire hiring pipeline. This was <strong>2023</strong>, before anyone was talking about AI hiring.
             </p>
             <p>
-              At the <strong>Pine Labs hackathon</strong> we noticed that a huge chunk of customers were dropping off at checkout and nobody was doing anything about it. So we built a <strong>voice agent</strong> that inspects the payment gateway, figures out why the person left, whether it was a price shock, a failed OTP, a gateway error, and then <strong>calls the customer</strong>, understands what went wrong, and fixes it on the spot. If the price was too high it finds the best available coupon and <strong>sends a payment link directly</strong>. Purchase saved. We won.
+              At the <strong>Pine Labs hackathon</strong> we built a <strong>voice agent</strong> that detects why a customer dropped off at checkout, calls them, and resolves it on the spot, whether that is a failed OTP, price shock, or a gateway error. Sends a payment link and closes the purchase. We won.
             </p>
             <p>
-              <strong>PatchExtreme</strong> came from a much simpler place. I liked playing LinkedIn Patches but felt like they left a lot on the table. So I combined the spatial thinking of <strong>Tetris</strong> with the logic of <strong>Sudoku</strong> and built something harder. It has <strong>100+ users</strong> now who come back every day which still surprises me.
+              <strong>PatchExtreme</strong> started because LinkedIn Patches felt too simple. Combined Tetris with Sudoku, built something harder. <strong>100+ users</strong> coming back daily.
             </p>
             <p>
-              Outside of work I do <strong>3D printing</strong>. I like the moment something goes from a file on a screen to a physical object you can hold. Building software feels the same way to me.
-            </p>
-            <p>
-              I am still early and there is a lot I want to build.
+              Outside of work I do <strong>3D printing</strong>. I am still early and there is a lot I want to build.
             </p>
           </div>
           <div className="about-right rv">
