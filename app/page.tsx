@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { DATA } from './constants';
+import { DATA, PROJECTS } from './constants';
 
 export default function Home() {
   useEffect(() => {
@@ -216,420 +216,107 @@ export default function Home() {
         </h2>
 
         <div className="proj-grid">
-          {/* Sechire */}
-          <div className="rv">
-            <div className="folder-wrap" onClick={() => window.open(DATA.githubLink, '_blank')}>
-              <div className="folder-tab o">
-                <span>Sechire</span>
-                <span>01</span>
-              </div>
-              <div className="folder-body">
-                <div className="folder-title">Sechire — AI Hiring Assistant</div>
-                <p className="folder-desc">
-                  AI-powered hiring assistant with intelligent resume parsing, candidate scoring, and recruiter workflow
-                  automation.
-                </p>
-                <div className="browser">
-                  <div className="browser-bar">
-                    <div className="b-dot r"></div>
-                    <div className="b-dot y"></div>
-                    <div className="b-dot g"></div>
-                    <div className="b-url">sechire.app</div>
-                  </div>
-                  <div className="browser-screen scr-sechire">
-                    <div className="scr-inner">
-                      <div className="scr-line hi"></div>
-                      <div className="scr-lines">
-                        <div className="scr-line med"></div>
-                        <div className="scr-line short"></div>
-                        <div className="scr-line"></div>
-                      </div>
-                      <div className="scr-blocks">
-                        <div className="scr-block hl"></div>
-                        <div className="scr-block"></div>
-                        <div className="scr-block"></div>
+          {PROJECTS.map((p) => (
+            <div className="rv" key={p.id}>
+              <div className="folder-wrap" onClick={() => window.open(p.links.site, '_blank')}>
+                <div className={`folder-tab ${p.color}`}>
+                  <span>{p.tab}</span>
+                  <span>{p.id}</span>
+                </div>
+                <div className="folder-body">
+                  <div className="folder-title">{p.title}</div>
+                  <p className="folder-desc">{p.desc}</p>
+                  <div className="browser">
+                    <div className="browser-bar">
+                      <div className="b-dot r"></div>
+                      <div className="b-dot y"></div>
+                      <div className="b-dot g"></div>
+                      <div className="b-url">{p.url}</div>
+                    </div>
+                    <div className={`browser-screen ${p.screenClass}`}>
+                      <div className="scr-inner">
+                        <div className="scr-line hi"></div>
+                        <div className="scr-lines">
+                          <div className="scr-line med"></div>
+                          <div className="scr-line short"></div>
+                          <div className="scr-line"></div>
+                        </div>
+                        <div className="scr-blocks">
+                          <div className={`scr-block ${p.color === 'o' ? 'hl' : p.color === 'g' ? 'gl' : ''}`}></div>
+                          <div className="scr-block"></div>
+                          <div className="scr-block"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div className="folder-footer">
-                  <span className="flink-award">🏆 Makeathon 5.0 Winner</span>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="GitHub"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  <div className="folder-footer">
+                    {p.award && <span className="flink-award">{p.award}</span>}
+                    <a
+                      href={p.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flink"
+                      onClick={(e) => e.stopPropagation()}
+                      title="GitHub"
                     >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.linkedinLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="LinkedIn"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                      </svg>
+                    </a>
+                    <a
+                      href={p.links.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flink"
+                      onClick={(e) => e.stopPropagation()}
+                      title="LinkedIn"
                     >
-                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="Visit site"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                      </svg>
+                    </a>
+                    <a
+                      href={p.links.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flink"
+                      onClick={(e) => e.stopPropagation()}
+                      title="Visit site"
                     >
-                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Pine Labs */}
-          <div className="rv">
-            <div className="folder-wrap" onClick={() => window.open(DATA.githubLink, '_blank')}>
-              <div className="folder-tab g">
-                <span>AI Payments</span>
-                <span>02</span>
-              </div>
-              <div className="folder-body">
-                <div className="folder-title">AI Payment Workflow</div>
-                <p className="folder-desc">
-                  Multi-agent agentic AI system for autonomous payment routing, fraud detection, and approval flows.
-                </p>
-                <div className="browser">
-                  <div className="browser-bar">
-                    <div className="b-dot r"></div>
-                    <div className="b-dot y"></div>
-                    <div className="b-dot g"></div>
-                    <div className="b-url">pinelabs-demo.app</div>
-                  </div>
-                  <div className="browser-screen scr-pine">
-                    <div className="scr-inner">
-                      <div className="scr-line hi"></div>
-                      <div className="scr-lines">
-                        <div className="scr-line short"></div>
-                        <div className="scr-line med"></div>
-                        <div className="scr-line short"></div>
-                      </div>
-                      <div className="scr-blocks">
-                        <div className="scr-block gl"></div>
-                        <div className="scr-block gl"></div>
-                        <div className="scr-block"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="folder-footer">
-                  <span className="flink-award">🏆 Pine Labs Winner</span>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="GitHub"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.linkedinLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="LinkedIn"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="Visit site"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* OpenClaw */}
-          <div className="rv">
-            <div className="folder-wrap" onClick={() => window.open(DATA.githubLink, '_blank')}>
-              <div className="folder-tab k">
-                <span>OpenClaw</span>
-                <span>03</span>
-              </div>
-              <div className="folder-body">
-                <div className="folder-title">OpenClaw — Agentic AI Framework</div>
-                <p className="folder-desc">
-                  Locally-run agentic AI framework for experimenting with Groq, NVIDIA NIM, and Gemini APIs at inference
-                  speed.
-                </p>
-                <div className="browser">
-                  <div className="browser-bar">
-                    <div className="b-dot r"></div>
-                    <div className="b-dot y"></div>
-                    <div className="b-dot g"></div>
-                    <div className="b-url">openclaw.local</div>
-                  </div>
-                  <div className="browser-screen scr-openclaw">
-                    <div className="scr-inner">
-                      <div className="scr-line hi" style={{ background: 'rgba(255,85,0,0.6)' }}></div>
-                      <div className="scr-lines">
-                        <div className="scr-line"></div>
-                        <div className="scr-line med"></div>
-                        <div className="scr-line short"></div>
-                        <div className="scr-line med"></div>
-                      </div>
-                      <div className="scr-blocks">
-                        <div className="scr-block" style={{ background: 'rgba(255,85,0,0.2)' }}></div>
-                        <div className="scr-block"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="folder-footer">
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="GitHub"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.linkedinLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="LinkedIn"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="Visit site"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Patches+ */}
-          <div className="rv">
-            <div className="folder-wrap" onClick={() => window.open(DATA.githubLink, '_blank')}>
-              <div className="folder-tab o">
-                <span>Patches+</span>
-                <span>04</span>
-              </div>
-              <div className="folder-body">
-                <div className="folder-title">Patches+ — Daily Puzzle Game</div>
-                <p className="folder-desc">
-                  Web-based daily puzzle game with Bayesian world ranking, Google OAuth, and a React/Supabase stack on
-                  Cloudflare.
-                </p>
-                <div className="browser">
-                  <div className="browser-bar">
-                    <div className="b-dot r"></div>
-                    <div className="b-dot y"></div>
-                    <div className="b-dot g"></div>
-                    <div className="b-url">patchesplus.app</div>
-                  </div>
-                  <div className="browser-screen scr-patches">
-                    <div
-                      className="scr-inner"
-                      style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.2)' }}
-                    >
-                      <div className="scr-line hi" style={{ background: 'rgba(255,255,255,0.8)' }}></div>
-                      <div className="scr-lines">
-                        <div className="scr-line" style={{ background: 'rgba(255,255,255,0.3)' }}></div>
-                        <div className="scr-line med" style={{ background: 'rgba(255,255,255,0.25)' }}></div>
-                      </div>
-                      <div className="scr-blocks">
-                        <div className="scr-block" style={{ background: 'rgba(255,255,255,0.2)' }}></div>
-                        <div className="scr-block" style={{ background: 'rgba(255,255,255,0.2)' }}></div>
-                        <div className="scr-block" style={{ background: 'rgba(255,255,255,0.2)' }}></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="folder-footer">
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="GitHub"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.linkedinLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="LinkedIn"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  </a>
-                  <a
-                    href={DATA.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flink"
-                    onClick={(e) => e.stopPropagation()}
-                    title="Visit site"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
