@@ -235,6 +235,42 @@ nav {
     margin-top: 0.3rem;
 }
 
+.hero-socials {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding-left: 1rem;
+    border-left: 1.5px solid var(--border);
+    margin-left: 0.5rem;
+}
+
+.h-soc {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mist);
+    transition: all 0.22s;
+    text-decoration: none;
+}
+
+.h-soc:hover {
+    background: var(--orange-lt);
+    color: var(--orange);
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 85, 0, 0.12);
+}
+
+.h-soc svg {
+    width: 16px;
+    height: 16px;
+}
+
 .hero-btns {
     display: flex;
     gap: 0.75rem;

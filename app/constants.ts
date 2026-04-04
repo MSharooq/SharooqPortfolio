@@ -7,6 +7,8 @@ export const DATA = {
   githubLink: "https://github.com/MSharooq",
   linkedin: "mohammed-sharooq",
   linkedinLink: "https://linkedin.com/in/mohammed-sharooq",
+  xLink: "https://x.com/msharooq",
+  gameLink: "https://patchextreme.pages.dev",
   role: "Software Developer",
   company: "Tata Consultancy Services",
   cgpa: "9.39",
