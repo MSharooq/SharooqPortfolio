@@ -24,9 +24,9 @@ export const PROJECTS = [
     screenClass: "scr-sechire",
     award: "🏆 Makeathon 5.0 Winner",
     links: {
-      github: "https://github.com/MSharooq",
-      linkedin: "https://linkedin.com/in/mohammed-sharooq",
-      site: "https://github.com/MSharooq"
+      github: "https://github.com/orgs/Make-A-Million/dashboard",
+      linkedin: "https://www.linkedin.com/posts/mohammed-sharooq_makeaton6-hackathonwin-madeamillion-activity-7147529804517421056-GxjS",
+      site: "https://github.com/orgs/Make-A-Million/dashboard"
     }
   },
   {
@@ -39,37 +39,23 @@ export const PROJECTS = [
     screenClass: "scr-pine",
     award: "🏆 Pine Labs Winner",
     links: {
-      github: "https://github.com/MSharooq",
-      linkedin: "https://linkedin.com/in/mohammed-sharooq",
-      site: "https://github.com/MSharooq"
+      github: "https://github.com/krishnadev-ss/pine-ai",
+      linkedin: "https://www.linkedin.com/posts/mohammed-sharooq_had-an-amazing-time-building-at-this-6-hours-ugcPost-7441153182279536640-d7mM",
+      site: "https://github.com/krishnadev-ss/pine-ai"
     }
   },
   {
     id: "03",
-    title: "OpenClaw — Agentic AI Framework",
-    tab: "OpenClaw",
-    color: "k",
-    desc: "Locally-run agentic AI framework for experimenting with Groq, NVIDIA NIM, and Gemini APIs at inference speed.",
-    url: "openclaw.local",
-    screenClass: "scr-openclaw",
-    links: {
-      github: "https://github.com/MSharooq",
-      linkedin: "https://linkedin.com/in/mohammed-sharooq",
-      site: "https://github.com/MSharooq"
-    }
-  },
-  {
-    id: "04",
-    title: "Patches+ — Daily Puzzle Game",
-    tab: "Patches+",
+    title: "PatcheExtreme — Daily Puzzle Game",
+    tab: "PatcheExtreme",
     color: "o",
     desc: "Web-based daily puzzle game with Bayesian world ranking, Google OAuth, and a React/Supabase stack on Cloudflare.",
     url: "patchesplus.app",
     screenClass: "scr-patches",
     links: {
-      github: "https://github.com/MSharooq",
+      github: "https://github.com/MSharooq/path-extreme",
       linkedin: "https://linkedin.com/in/mohammed-sharooq",
-      site: "https://github.com/MSharooq"
+      site: "https://patchextreme.pages.dev"
     }
   }
 ];
