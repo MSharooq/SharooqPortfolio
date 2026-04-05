@@ -166,7 +166,7 @@ export default function Home() {
         <div className="exp-item rv">
           <div className="exp-l">
             <div className="exp-co">{DATA.company}</div>
-            <div className="exp-dt">2023 — Present</div>
+            <div className="exp-dt">July 2025 — Present</div>
             <div className="exp-dt" style={{ marginTop: '0.2rem', color: 'var(--mist)' }}>
               {DATA.location.split(',')[0]}
             </div>
@@ -194,7 +194,7 @@ export default function Home() {
         <div className="exp-item rv">
           <div className="exp-l">
             <div className="exp-co">NeuroTech Labs</div>
-            <div className="exp-dt">2022 — 2023</div>
+            <div className="exp-dt">June 2024 — June 2025</div>
             <div className="exp-dt" style={{ marginTop: '0.2rem', color: 'var(--mist)' }}>
               Kochi
             </div>
