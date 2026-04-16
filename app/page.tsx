@@ -174,7 +174,7 @@ export default function Home() {
           <div>
             <div className="exp-role">{DATA.role}</div>
             <p className="exp-desc">
-              Working on Quartz, a compliance and fraud detection platform for banking clients. Leading the &quot;New
+              Working on Quartz, an AML compliance and fraud detection platform for banking clients. Leading the &quot;New
               Horizon&quot; migration to Spring Boot 3.4 and Java 17 — covering 300+ DAO conversions, Hibernate 6 rewrites,
               Oracle-to-PostgreSQL migration, and CI/CD design for a 15-client GitLab deployment.
             </p>
