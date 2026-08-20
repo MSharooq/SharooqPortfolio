@@ -194,13 +194,13 @@ export default function Home() {
         <div className="exp-item rv">
           <div className="exp-l">
             <div className="exp-co">NeuroTech Labs</div>
-            <div className="exp-dt">December 2024 — May 2025</div>
+            <div className="exp-dt">July 2024 — June 2025</div>
             <div className="exp-dt" style={{ marginTop: '0.2rem', color: 'var(--mist)' }}>
               Kochi
             </div>
           </div>
           <div>
-            <div className="exp-role">Software Engineer Intern</div>
+            <div className="exp-role">Software Development Engineer</div>
             <p className="exp-desc">
               Backend engineering for AI-driven tech products. Contributed to REST API design, system architecture, and
               integration layers across Node.js and Java services.
