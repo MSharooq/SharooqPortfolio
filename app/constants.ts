@@ -1,7 +1,7 @@
 export const DATA = {
   name: "Mohammed Sharooq N",
   shortName: "Sharooq",
-  email: "Sharooqlavanya04@gmail.com",
+  emails: ["Sharooqlavanya04@gmail.com", "msharooqn@gmail.com"],
   location: "Bangalore, India",
   github: "MSharooq",
   githubLink: "https://github.com/MSharooq",

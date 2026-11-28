@@ -194,13 +194,13 @@ export default function Home() {
         <div className="exp-item rv">
           <div className="exp-l">
             <div className="exp-co">NeuroTech Labs</div>
-            <div className="exp-dt">July 2024 — June 2025</div>
+            <div className="exp-dt">December 2024 — May 2025</div>
             <div className="exp-dt" style={{ marginTop: '0.2rem', color: 'var(--mist)' }}>
               Kochi
             </div>
           </div>
           <div>
-            <div className="exp-role">Software Development Engineer</div>
+            <div className="exp-role">Software development engineer intern</div>
             <p className="exp-desc">
               Backend engineering for AI-driven tech products. Contributed to REST API design, system architecture, and
               integration layers across Node.js and Java services.
@@ -425,16 +425,18 @@ export default function Home() {
             <div className="cc-label">GitHub</div>
             <div className="cc-val">{DATA.github}</div>
           </a>
-          <a href={`mailto:${DATA.email}`} className="cc">
-            <div className="cc-icon em">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </div>
-            <div className="cc-label">Email</div>
-            <div className="cc-val">{DATA.email}</div>
-          </a>
+          {DATA.emails.map((email) => (
+            <a key={email} href={`mailto:${email}`} className="cc">
+              <div className="cc-icon em">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div className="cc-label">Email</div>
+              <div className="cc-val">{email}</div>
+            </a>
+          ))}
         </div>
       </section>
 
