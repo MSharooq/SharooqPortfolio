@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Space_Mono } from "next/font/google";
+import PaperIntro from "./paper-intro";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -32,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bricolage.variable} ${spaceMono.variable}`}>
       <body>
-        {children}
+        <PaperIntro>{children}</PaperIntro>
       </body>
     </html>
   );

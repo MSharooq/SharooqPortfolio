@@ -1,0 +1,206 @@
+@property --intro-paper-spread {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
+.intro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    --intro-duration: 2.3s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro {
+        display: grid;
+        animation: clear-intro var(--intro-duration) step-end both;
+    }
+}
+
+body:has(:focus-visible) .intro:not([data-replaying]),
+body:has(:focus-visible:not([data-paper-replay])) .intro {
+    visibility: hidden !important;
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, #40372e 0%, var(--ink) 76%);
+    animation: lift-backdrop var(--intro-duration) cubic-bezier(0.3, 0.1, 0.25, 1) both;
+}
+
+.fallback,
+.canvasLayer {
+    transition: opacity 120ms ease-out;
+}
+
+.canvasLayer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.intro[data-webgl] .canvasLayer {
+    opacity: 1;
+}
+
+.intro[data-webgl] .fallback {
+    opacity: 0;
+}
+
+.paper {
+    position: relative;
+    inline-size: min(88vw, 38rem);
+    block-size: clamp(9rem, 39vw, 16rem);
+    filter: drop-shadow(0 0.35rem 0.3rem #15121055) drop-shadow(0 1.5rem 2rem #15121099);
+    animation: toss-paper var(--intro-duration) ease-out both;
+}
+
+.sheet {
+    /* Each vertex moves from the crumpled position to the open sheet. */
+    --spread: var(--intro-paper-spread);
+    --top-left: calc(42% - 41% * var(--spread)) calc(34% - 32% * var(--spread));
+    --top: calc(50% + 2% * var(--spread)) calc(25% - 24.5% * var(--spread));
+    --top-right: calc(60% + 38.5% * var(--spread)) calc(32% - 30.5% * var(--spread));
+    --right: calc(63% + 37% * var(--spread)) calc(53% - 2% * var(--spread));
+    --bottom-right: calc(57% + 42.2% * var(--spread)) calc(70% + 28.3% * var(--spread));
+    --bottom: calc(49% + 4% * var(--spread)) calc(75% + 25% * var(--spread));
+    --bottom-left: calc(40% - 39.3% * var(--spread)) calc(66% + 32.5% * var(--spread));
+    --left: calc(36% - 36% * var(--spread)) calc(49% - 4% * var(--spread));
+    --left-crease: calc(44% - 15% * var(--spread)) calc(48% + 4% * var(--spread));
+    --right-crease: calc(54% + 15% * var(--spread)) calc(43% - 5% * var(--spread));
+    --low-crease: calc(50% + 3% * var(--spread)) calc(62% + 15% * var(--spread));
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    clip-path: polygon(
+        var(--top-left), var(--top), var(--top-right), var(--right),
+        var(--bottom-right), var(--bottom), var(--bottom-left), var(--left)
+    );
+    background: radial-gradient(ellipse at 26% 18%, #fefcf6, #ede1cc);
+    animation: spread-paper var(--intro-duration) cubic-bezier(0.33, 0.7, 0.2, 1) both;
+}
+
+.sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(113deg, #614a2510 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(18deg, #fff8 0 1px, transparent 1px 4px);
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+}
+
+.fold {
+    position: absolute;
+    inset: 0;
+    opacity: calc(1 - 0.81 * var(--spread));
+}
+
+.name {
+    z-index: 1;
+    max-inline-size: 90%;
+    color: var(--ink);
+    font-size: clamp(1.85rem, 8vw, 4.45rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 0.95;
+    text-align: center;
+    text-wrap: balance;
+    animation: reveal-name var(--intro-duration) ease-out both;
+}
+
+.name::after {
+    content: '';
+    display: block;
+    inline-size: clamp(1.75rem, 6vw, 3.5rem);
+    block-size: 3px;
+    margin: 0.22em auto 0;
+    background: var(--orange);
+    transform: rotate(-4deg);
+}
+
+.replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 2rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: 0.63rem var(--fm);
+    white-space: nowrap;
+}
+
+.replay:hover {
+    background: var(--surface);
+    border-color: var(--mist);
+}
+
+.replay:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.replay span {
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+@keyframes toss-paper {
+    0% { transform: translateY(-1.4rem) rotate(-34deg) scale(0.72); }
+    16% { transform: translateY(0.35rem) rotate(12deg) scale(1.02); }
+    27% { transform: translateY(-0.15rem) rotate(-9deg) scale(0.97); }
+    48%, 70% { opacity: 1; transform: rotate(-1.5deg); }
+    100% { opacity: 0; transform: translateY(-48vh) rotate(-7deg) scale(0.94); }
+}
+
+@keyframes spread-paper {
+    0%, 15% { --intro-paper-spread: 0; }
+    28% { --intro-paper-spread: 0.23; }
+    48%, 100% { --intro-paper-spread: 1; }
+}
+
+@keyframes reveal-name {
+    0%, 33% { opacity: 0; transform: translateY(0.35rem); }
+    51%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clear-intro {
+    from { visibility: visible; }
+    to { visibility: hidden; }
+}
+
+@keyframes lift-backdrop {
+    0%, 70% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        opacity: 1;
+    }
+
+    86% {
+        clip-path: polygon(0 0, 100% 0, 100% 44%, 0 calc(44% + 5vw));
+        opacity: 0.86;
+    }
+
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% -5%, 0 0);
+        opacity: 0;
+    }
+}

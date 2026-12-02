@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { DATA, PROJECTS } from './constants';
+import { IntroReplayButton } from './paper-intro';
 
 export default function Home() {
   useEffect(() => {
@@ -29,8 +30,11 @@ export default function Home() {
     <>
       {/* NAV */}
       <nav>
-        <div className="logo">
-          {DATA.shortName}<span>.</span>
+        <div className="nav-brand">
+          <div className="logo">
+            {DATA.shortName}<span>.</span>
+          </div>
+          <IntroReplayButton />
         </div>
         <div className="nav-r">
           <Link href="#about">About</Link>

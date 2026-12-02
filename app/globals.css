@@ -60,6 +60,12 @@ nav {
     border-bottom: 1px solid var(--border);
 }
 
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 2vw, 1.25rem);
+}
+
 .logo {
     font-size: 1rem;
     font-weight: 800;
@@ -960,12 +966,18 @@ footer {
         display: none;
     }
 
+    .hero-inner {
+        min-inline-size: 0;
+    }
+
     .hero-row {
         flex-direction: column;
         gap: 2rem;
     }
 
     .hero-nums {
+        max-inline-size: 100%;
+        flex-wrap: wrap;
         gap: 2rem;
     }
 
